@@ -1,0 +1,104 @@
+Here are solutions to both problems using arrays as requested:
+
+### Problem 1: Sum of Distinct Elements
+
+```python
+def sum_distinct_elements(set1, set2):
+    sum_distinct = 0
+    
+    # Check elements in set1 that are not in set2
+    for elem in set1:
+        if elem not in set2:
+            sum_distinct += elem
+    
+    # Check elements in set2 that are not in set1
+    for elem in set2:
+        if elem not in set1:
+            sum_distinct += elem
+    
+    return sum_distinct
+
+# Example usage:
+set1 = [3, 1, 7, 9]
+set2 = [2, 4, 1, 9, 3]
+print(sum_distinct_elements(set1, set2))  # Output: 13
+```
+
+### Problem 2: Dot Product and Orthogonal Vectors
+
+#### Solution with Procedure:
+```python
+def dot_product(v1, v2, ps):
+    # Calculate dot product and store in ps (passed by reference)
+    ps[0] = 0  # Initialize product sum
+    for i in range(len(v1)):
+        ps[0] += v1[i] * v2[i]
+
+def check_orthogonal_vectors(vectors):
+    n = len(vectors)
+    ps = [0]  # Using list to simulate pass-by-reference
+    
+    for i in range(n):
+        v1, v2 = vectors[i]
+        dot_product(v1, v2, ps)
+        if ps[0] == 0:
+            print(f"Vectors {v1} and {v2} are orthogonal")
+        else:
+            print(f"Vectors {v1} and {v2} are not orthogonal")
+
+# Example usage:
+vectors = [
+    ([1, 0], [0, 1]),  # Orthogonal
+    ([1, 2], [2, -1]),  # Orthogonal
+    ([1, 1], [1, 1])    # Not orthogonal
+]
+check_orthogonal_vectors(vectors)
+```
+
+#### Solution with Function (Modified):
+```python
+def dot_product_func(v1, v2):
+    # Calculate and return dot product
+    ps = 0
+    for i in range(len(v1)):
+        ps += v1[i] * v2[i]
+    return ps
+
+def check_orthogonal_vectors_func(vectors):
+    n = len(vectors)
+    
+    for i in range(n):
+        v1, v2 = vectors[i]
+        ps = dot_product_func(v1, v2)
+        if ps == 0:
+            print(f"Vectors {v1} and {v2} are orthogonal")
+        else:
+            print(f"Vectors {v1} and {v2} are not orthogonal")
+
+# Example usage:
+vectors = [
+    ([1, 0], [0, 1]),  # Orthogonal
+    ([1, 2], [2, -1]),  # Orthogonal
+    ([1, 1], [1, 1])    # Not orthogonal
+]
+check_orthogonal_vectors_func(vectors)
+```
+
+### Key Differences:
+
+1. **Problem 1**:
+   - Uses array iteration to find distinct elements
+   - Checks both sets for unique elements
+   - Accumulates sum of distinct elements
+
+2. **Problem 2**:
+   - **Procedure version**:
+     - Uses pass-by-reference (simulated with list) for the dot product result
+     - Modifies the parameter `ps` directly
+   - **Function version**:
+     - Returns the dot product value
+     - Cleaner implementation without side effects
+   - Both versions use nested structures (function/procedure calls within loops)
+   - Checks orthogonality by testing if dot product equals zero
+
+Both solutions follow the instruction to use arrays for vector representation and implement the required logic with different parameter passing approaches.
